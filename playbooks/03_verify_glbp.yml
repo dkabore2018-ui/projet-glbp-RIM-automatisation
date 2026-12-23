@@ -1,0 +1,39 @@
+---
+- name: Verification de GLBP sur les trois routeurs
+  hosts: glbp_routers
+  gather_facts: false
+
+  tasks:
+    - name: Lire l etat GLBP
+      cisco.ios.ios_command:
+        commands: show glbp brief
+      register: glbp_out
+
+    - name: Afficher le resultat
+      ansible.builtin.debug:
+        var: glbp_out.stdout_lines
+
+    - name: Controler la VIP et les trois forwarders
+      ansible.builtin.assert:
+        that:
+          - glbp_vip in glbp_out.stdout[0]
+          - glbp_out.stdout[0].count('0007.b400.01') == 3
+        success_msg: "GLBP conforme sur {{ inventory_hostname }}"
+        fail_msg: "GLBP non conforme sur {{ inventory_hostname }}"
+
+- name: Verification du role AVG sur R1
+  hosts: R1
+  gather_facts: false
+
+  tasks:
+    - name: Lire l etat GLBP
+      cisco.ios.ios_command:
+        commands: show glbp brief
+      register: glbp_r1
+
+    - name: Controler que R1 est Active (AVG)
+      ansible.builtin.assert:
+        that:
+          - glbp_r1.stdout[0] is search('Fa0/0 +1 +- +[0-9]+ +Active')
+        success_msg: "R1 est bien l AVG du groupe GLBP"
+        fail_msg: "R1 n est pas l AVG du groupe GLBP"
