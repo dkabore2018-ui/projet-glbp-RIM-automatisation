@@ -1,0 +1,20 @@
+---
+- name: Deploiement de la haute disponibilite GLBP
+  hosts: glbp_routers
+  gather_facts: false
+
+  tasks:
+    - name: Sauvegarder la configuration avant modification
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../configs_backup"
+          filename: "{{ inventory_hostname }}_avant.cfg"
+
+    - name: Appliquer la configuration GLBP
+      cisco.ios.ios_config:
+        src: "{{ playbook_dir }}/../templates/glbp.j2"
+
+    - name: Enregistrer la configuration si elle a change
+      cisco.ios.ios_config:
+        save_when: modified
