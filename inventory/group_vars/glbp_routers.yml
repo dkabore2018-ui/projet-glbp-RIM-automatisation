@@ -3,7 +3,4 @@ ansible_network_os: cisco.ios.ios
 ansible_user: admin
 ansible_password: Admin123
 ansible_become: false
-ansible_ssh_common_args: >-
-  -o KexAlgorithms=+diffie-hellman-group1-sha1,diffie-hellman-group14-sha1
-  -o HostKeyAlgorithms=+ssh-rsa
-  -o Ciphers=+aes128-cbc,aes256-cbc
+ansible_paramiko_look_for_keys: false
