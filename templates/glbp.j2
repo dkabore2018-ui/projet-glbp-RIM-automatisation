@@ -1,6 +1,8 @@
 interface {{ lan_interface }}
  glbp {{ glbp_group }} ip {{ glbp_vip }}
+{% if glbp_priority != 100 %}
  glbp {{ glbp_group }} priority {{ glbp_priority }}
+{% endif %}
  glbp {{ glbp_group }} preempt
 {% if glbp_lb_method != 'round-robin' %}
  glbp {{ glbp_group }} load-balancing {{ glbp_lb_method }}
