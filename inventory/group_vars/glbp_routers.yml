@@ -4,3 +4,8 @@ ansible_user: admin
 ansible_password: Admin123
 ansible_become: false
 ansible_paramiko_look_for_keys: false
+
+lan_interface: FastEthernet0/0
+glbp_group: 1
+glbp_vip: 192.168.10.1
+glbp_lb_method: round-robin
