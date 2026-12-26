@@ -13,7 +13,7 @@ Le GLBP fournit une seule adresse IP virtuelle de passerelle (`192.168.10.1`) to
 ## Architecture
 
 | Équipement | Interface | Adresse | Rôle GLBP |
-|---|---|---|---|
+
 | R1 | FastEthernet0/0 | 192.168.10.2/24 | AVG, priorité 110 |
 | R2 | FastEthernet0/0 | 192.168.10.3/24 | Standby, priorité 100 |
 | R3 | FastEthernet0/0 | 192.168.10.4/24 | Listen, priorité 90 |
